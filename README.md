@@ -11,7 +11,7 @@
 
 `prepare.py` reads the PDFs from the `docs` folder, cleans the text, cuts it into overlapping chunks, embeds them and saves the index.
 
-`rag.py` is a library used by the other scripts. It holds the answer prompt and the `Retriever` class with the three search methods (`dense`, `bm25`, `hybrid`). The hybrid method has a weight for the dense ranking (`w_dense`, default 0.5). It has no commands of its own.
+`rag.py` is a file used by the other scripts. It holds the answer prompt and the `Retriever` class with the three search methods (`dense`, `bm25`, `hybrid`). The hybrid method has a weight for the dense ranking (`w_dense`, default 0.5). It has no commands of its own.
 
 `evaluate.py` runs a search method on the questions, scores the results against the answer key, compares two scored runs and finds chunk IDs.
 
@@ -54,7 +54,7 @@ ollama pull qwen3:8b
 pip install numpy ollama pypdf rank_bm25
 ```
 
-The PDF needs to be downloaded from https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf and placed in the `docs` folder. Every PDF in that folder is indexed, so it should contain only the PDFs that are meant to be used.
+The PDF needs to be downloaded from https://www.ready.gov/sites/default/files/2021-11/are-you-ready-guide.pdf and placed in the `docs` folder. First four pages need to be manually removed, since they do not contain meaningful information. Every PDF in that folder is indexed, so it should contain only the PDFs that are meant to be used.
 
 ### 2. Build the index with `prepare.py`
 
